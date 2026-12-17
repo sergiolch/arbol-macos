@@ -1,0 +1,26 @@
+# Local builds and release artifacts
+.build/
+Arbol.app/
+*.dSYM/
+*.xcarchive/
+*.xcresult/
+/DerivedData/
+/dist/
+
+# macOS and per-user editor settings
+.DS_Store
+._*
+xcuserdata/
+*.xcuserstate
+.idea/
+.vscode/
+
+# Local signing credentials and environment overrides
+*.p12
+*.pfx
+*.key
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*
+!.env.example
