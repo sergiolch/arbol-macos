@@ -27,3 +27,20 @@ Si modificas el árbol o el buscador, comprueba que la confirmación siga mostra
 ## Enviar una propuesta
 
 Crea una rama para el cambio. Describe el problema, el resultado esperado y las pruebas. Enlaza la incidencia relacionada si existe. Para cambios visuales, utiliza datos ficticios u oculta los datos personales en las capturas. Conserva los artefactos compilados fuera de Git.
+
+## Publicar una versión
+
+Para validar un instalador local, ejecuta `./scripts/release.sh v1.0.1` desde la raíz. El script trabaja en un directorio temporal y guarda el DMG universal y su suma SHA-256 en `dist/`. Esta prueba local no publica archivos.
+
+Para publicar, usa una etiqueta nueva sobre el commit revisado de `main`. Sustituye `v1.0.1` por la versión que quieras publicar.
+
+```sh
+git switch main
+git pull --ff-only origin main
+git tag -a v1.0.1 -m "Árbol v1.0.1"
+git push origin refs/tags/v1.0.1
+```
+
+El flujo [Release](.github/workflows/release.yml) usa etiquetas estables con el formato `vMAJOR.MINOR.PATCH`, por ejemplo `v1.0.1`. El número mayor admite de 1 a 9999, los otros dos de 0 a 99, sin ceros iniciales. La etiqueta determina la versión del paquete. Actualiza también `Resources/Info.plist` si quieres que las compilaciones locales normales reflejen esa versión.
+
+El trabajo de macOS ejecuta las pruebas, monta la imagen y comprueba las firmas locales, ambas arquitecturas y los metadatos. Un segundo trabajo verifica el archivo SHA-256 y publica ambos archivos en GitHub Releases con las notas generadas. Solo ese trabajo recibe permiso de escritura. No se necesitan secretos adicionales. Si falla una ejecución, revisa los registros antes de reintentar. No muevas una etiqueta ya publicada.

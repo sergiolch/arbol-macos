@@ -10,6 +10,14 @@ Find out which app started a process and preview what would close if you ended i
 
 *App preview with sample data.*
 
+## Install from the DMG
+
+Download `Arbol-<version>-universal.dmg` from the [latest release](https://github.com/sergiolch/arbol-macos/releases/latest). It supports Apple Silicon and Intel Macs running macOS 14 or later. Open the DMG, drag **Arbol.app** to **Applications**, then eject the volume.
+
+The app uses ad hoc signing without a Developer ID certificate or Apple notarization. macOS may block it from opening. You can also build it from source.
+
+To verify the download, save the DMG and its matching `.sha256` file in the same folder. Open Terminal there and run the checksum command for your version. For 1.0.0, use `shasum -a 256 -c Arbol-1.0.0-universal.dmg.sha256`.
+
 ## Build and run
 
 You need **macOS 14 or later** and Apple’s Command Line Tools. If the tools are missing, run `xcode-select --install` and finish the installation.

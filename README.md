@@ -10,6 +10,14 @@ Descubre qué aplicación inició un proceso y revisa qué se cerraría si termi
 
 *Vista de la aplicación con datos de ejemplo.*
 
+## Instalar desde el DMG
+
+Descarga el archivo `Arbol-<versión>-universal.dmg` de la [última versión](https://github.com/sergiolch/arbol-macos/releases/latest). Funciona en Mac con Apple Silicon o Intel a partir de macOS 14. Abre el DMG, arrastra **Arbol.app** a **Aplicaciones** y expulsa el volumen.
+
+La aplicación tiene firma local, sin certificado Developer ID ni notarización de Apple. macOS puede bloquear su apertura. También puedes compilarla desde el código fuente.
+
+Para verificar la descarga, guarda el DMG y el archivo `.sha256` de la misma versión en una carpeta. Abre Terminal en esa carpeta y ejecuta el comando que corresponda a la versión descargada. Para la versión 1.0.0, usa `shasum -a 256 -c Arbol-1.0.0-universal.dmg.sha256`.
+
 ## Compilar y abrir
 
 Necesitas **macOS 14 o posterior** y las herramientas de línea de comandos de Apple. Si te faltan, ejecuta `xcode-select --install` y espera a que termine la instalación.
